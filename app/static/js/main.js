@@ -441,23 +441,52 @@ async function cargarHistorico(page = 1) {
   tbody.innerHTML = '';
   totalPaginas = result.total_pages || 1;
 
+  // Limpiar encabezados dinámicos anteriores
+  const theadRow = document.getElementById('theadHistoricoRow');
+  const thAdmin = document.getElementById('thHistoricoAdmin');
+  if (theadRow) {
+    theadRow.querySelectorAll('.th-inv-dinamico').forEach(el => el.remove());
+  }
+
   if (result.data.length === 0) {
+    _historicoCols = [];
     emptyMsg.classList.remove('hidden');
   } else {
     emptyMsg.classList.add('hidden');
 
-    // Detectar todos los inversionistas presentes en esta página
-    const invSet = new Set();
-    result.data.forEach(tx => {
-      (tx.inversionistas || []).forEach(inv => { if (inv.nombre) invSet.add(inv.nombre); });
-    });
-    _historicoCols = Array.from(invSet).sort();
+    // Si hay un filtro de inversionista activo, mostrar únicamente su columna;
+    // de lo contrario, mostrar dinámicamente todos los inversionistas presentes en la página.
+    const invMapCols = new Map();
+    if (invId) {
+      const invSel = (state.inversionistas || []).find(i => String(i.id) === String(invId));
+      let nombreInv = invSel?.nombre || '';
+      if (!nombreInv) {
+        for (const tx of result.data) {
+          const found = (tx.inversionistas || []).find(i => String(i.id || '') === String(invId));
+          if (found?.nombre) { nombreInv = found.nombre; break; }
+        }
+      }
+      if (nombreInv) invMapCols.set(nombreInv, { id: invId, nombre: nombreInv });
+    } else {
+      result.data.forEach(tx => {
+        (tx.inversionistas || []).forEach(inv => {
+          if (inv.nombre && !invMapCols.has(inv.nombre)) {
+            invMapCols.set(inv.nombre, { id: inv.id || '', nombre: inv.nombre });
+          }
+        });
+      });
+    }
+    _historicoCols = Array.from(invMapCols.values()).sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'));
 
-    // Actualizar encabezados dinámicos de inversionistas
-    const thInv1 = document.getElementById('thInv1');
-    const thInv2 = document.getElementById('thInv2');
-    if (thInv1) { thInv1.textContent = _historicoCols[0] ? _etiquetaInv(_historicoCols[0]) : ''; thInv1.style.display = _historicoCols[0] ? '' : 'none'; }
-    if (thInv2) { thInv2.textContent = _historicoCols[1] ? _etiquetaInv(_historicoCols[1]) : ''; thInv2.style.display = _historicoCols[1] ? '' : 'none'; }
+    // Insertar encabezados dinámicos de inversionistas antes de Erika (Admin)
+    if (theadRow && thAdmin) {
+      _historicoCols.forEach(col => {
+        const th = document.createElement('th');
+        th.className = 'p-4 whitespace-nowrap th-inv-dinamico';
+        th.textContent = _etiquetaInv(col.nombre);
+        theadRow.insertBefore(th, thAdmin);
+      });
+    }
 
     result.data.forEach(tx => {
       const esProducto = tx.tipo === 'producto';
@@ -475,21 +504,22 @@ async function cargarHistorico(page = 1) {
       const adminShare   = Number(tx.adminShare || 0);
       const auxShare     = Number(tx.auxShare || 0);
 
-      // Mapa de ganancia por inversionista
-      const invMap = {};
+      // Mapa de ganancia por inversionista (por id y por nombre)
+      const invMapId = {};
+      const invMapNombre = {};
       (tx.inversionistas || []).forEach(inv => {
-        invMap[inv.nombre] = Number(inv.ganancia || 0);
+        const g = Number(inv.ganancia || 0);
+        if (inv.id) invMapId[String(inv.id)] = (invMapId[String(inv.id)] || 0) + g;
+        if (inv.nombre) invMapNombre[inv.nombre] = (invMapNombre[inv.nombre] || 0) + g;
       });
 
-      // Celdas dinámicas para cada inversionista
-      const tdInv1 = _historicoCols[0] != null
-        ? `<td class="p-4 font-semibold text-purple-700 dark:text-purple-300" style="display:${thInv1 && thInv1.style.display !== 'none' ? '' : 'none'}">` +
-          (esProducto ? `$${(invMap[_historicoCols[0]] || 0).toLocaleString('es-CO')}` : '—') + `</td>`
-        : `<td style="display:none"></td>`;
-      const tdInv2 = _historicoCols[1] != null
-        ? `<td class="p-4 font-semibold text-purple-700 dark:text-purple-300" style="display:${thInv2 && thInv2.style.display !== 'none' ? '' : 'none'}">` +
-          (esProducto ? `$${(invMap[_historicoCols[1]] || 0).toLocaleString('es-CO')}` : '—') + `</td>`
-        : `<td style="display:none"></td>`;
+      // Celdas dinámicas para cada inversionista visible
+      const tdsInv = _historicoCols.map(col => {
+        const val = (col.id && invMapId[String(col.id)] !== undefined)
+          ? invMapId[String(col.id)]
+          : (invMapNombre[col.nombre] || 0);
+        return `<td class="p-4 font-semibold text-purple-700 dark:text-purple-300 whitespace-nowrap">${esProducto ? `$${val.toLocaleString('es-CO')}` : '—'}</td>`;
+      }).join('');
 
       const tr = document.createElement('tr');
       tr.className = "hover:bg-gray-50 dark:hover:bg-gray-800/40 transition";
@@ -506,8 +536,7 @@ async function cargarHistorico(page = 1) {
         <td class="p-4 text-green-600 font-semibold whitespace-nowrap">${esProducto ? `$${ganancia.toLocaleString('es-CO')}` : '—'}</td>
         <td class="p-4 text-red-500 font-semibold whitespace-nowrap">${esProducto ? `$${flete.toLocaleString('es-CO')}` : '—'}</td>
         <td class="p-4 text-emerald-700 font-bold whitespace-nowrap">${esProducto ? `$${gananciaTotal.toLocaleString('es-CO')}` : '—'}</td>
-        ${tdInv1}
-        ${tdInv2}
+        ${tdsInv}
         <td class="p-4 text-brand-600 font-semibold whitespace-nowrap">$${adminShare.toLocaleString('es-CO')}</td>
         <td class="p-4 text-blue-600 font-semibold whitespace-nowrap">${auxShare > 0 ? `$${auxShare.toLocaleString('es-CO')}` : '—'}</td>
         <td class="p-4 text-center whitespace-nowrap">
