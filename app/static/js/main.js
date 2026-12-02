@@ -121,15 +121,26 @@ function closeNotification() {
 }
 
 function updateDashboard() {
-  let valorVenta = 0, valorInicial = 0, ganancia = 0, flete = 0, gananciaTotal = 0;
-  let erikaAdmin = 0, auxTotal = 0, servVentas = 0, prodVentas = 0;
+  // Variables exclusivas de PRODUCTOS
+  let prodValorVenta = 0, prodValorInicial = 0, prodGanancia = 0, prodFlete = 0, prodGananciaTotal = 0;
+  let prodErikaAdmin = 0;
+
+  // Variables exclusivas de SERVICIOS
+  let srvValorVenta = 0, srvMateriaPrima = 0, srvGananciaTotal = 0;
+  let srvErikaAdmin = 0, srvAuxTotal = 0;
 
   // Mapa de inversionistas: inicializar con todos los activos registrados a 0
-  // para que incluso si no tienen ventas se muestren en el panel
   const invMap = {};
   const activeInvs = (state.inversionistas || []).filter(i => Number(i.activo) === 1);
   activeInvs.forEach(inv => {
     invMap[inv.nombre] = 0;
+  });
+
+  // Mapa de auxiliares: inicializar con todas las activas registradas a 0
+  const auxMap = {};
+  const activeAuxs = (state.auxiliares || []).filter(a => Number(a.activo ?? 1) === 1);
+  activeAuxs.forEach(aux => {
+    auxMap[aux.nombre] = 0;
   });
 
   // 1. Servicios de peluquería
@@ -139,14 +150,22 @@ function updateDashboard() {
     const aux = Number(s.auxShare || 0);
     const matPrima = Number(s.materiaPrimaShare || 0);
 
-    valorVenta += total;
-    valorInicial += matPrima;
-    const gan = adm + aux;
-    ganancia += gan;
-    gananciaTotal += gan;
-    erikaAdmin += adm;
-    auxTotal += aux;
-    servVentas += total;
+    srvValorVenta += total;
+    srvMateriaPrima += matPrima;
+    srvGananciaTotal += (adm + aux);
+    srvErikaAdmin += adm;
+    srvAuxTotal += aux;
+
+    if (s.auxiliares && s.auxiliares.length > 0) {
+      s.auxiliares.forEach(a => {
+        if (a.nombre) {
+          auxMap[a.nombre] = (auxMap[a.nombre] || 0) + Number(a.pago || 0);
+        }
+      });
+    } else if (aux > 0) {
+      const primeraAux = activeAuxs[0]?.nombre || 'Otros Auxiliares';
+      auxMap[primeraAux] = (auxMap[primeraAux] || 0) + aux;
+    }
   });
 
   // 2. Ventas de productos y combos
@@ -160,13 +179,12 @@ function updateDashboard() {
     const ganTot = gan - flt;
     const adm = Number(p.adminShare || 0);
 
-    valorVenta += total;
-    valorInicial += vInicial;
-    ganancia += gan;
-    flete += flt;
-    gananciaTotal += ganTot;
-    erikaAdmin += adm;
-    prodVentas += total;
+    prodValorVenta += total;
+    prodValorInicial += vInicial;
+    prodGanancia += gan;
+    prodFlete += flt;
+    prodGananciaTotal += ganTot;
+    prodErikaAdmin += adm;
 
     // Reparto a inversionistas
     if (p.inversionistas && p.inversionistas.length > 0) {
@@ -181,44 +199,68 @@ function updateDashboard() {
     }
   });
 
-  // Actualizar tarjetas principales
+  // Actualizar tarjetas principales de PRODUCTOS
   if (document.getElementById('dashValorVenta')) {
-    document.getElementById('dashValorVenta').textContent = `$${valorVenta.toLocaleString('es-CO')}`;
+    document.getElementById('dashValorVenta').textContent = `$${prodValorVenta.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashValorInicial')) {
-    document.getElementById('dashValorInicial').textContent = `$${valorInicial.toLocaleString('es-CO')}`;
+    document.getElementById('dashValorInicial').textContent = `$${prodValorInicial.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashGananciaBruta')) {
-    document.getElementById('dashGananciaBruta').textContent = `$${ganancia.toLocaleString('es-CO')}`;
+    document.getElementById('dashGananciaBruta').textContent = `$${prodGanancia.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashFleteTotal')) {
-    document.getElementById('dashFleteTotal').textContent = `$${flete.toLocaleString('es-CO')}`;
+    document.getElementById('dashFleteTotal').textContent = `$${prodFlete.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashGananciaTotal')) {
-    document.getElementById('dashGananciaTotal').textContent = `$${gananciaTotal.toLocaleString('es-CO')}`;
+    document.getElementById('dashGananciaTotal').textContent = `$${prodGananciaTotal.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashTotalProdTx')) {
+    document.getElementById('dashTotalProdTx').textContent = state.ventasProductos.length;
   }
 
-  // Desglose operativo
+  // Actualizar tarjetas principales de SERVICIOS
+  if (document.getElementById('dashSrvValorVenta')) {
+    document.getElementById('dashSrvValorVenta').textContent = `$${srvValorVenta.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashSrvMateriaPrima')) {
+    document.getElementById('dashSrvMateriaPrima').textContent = `$${srvMateriaPrima.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashSrvGananciaTotal')) {
+    document.getElementById('dashSrvGananciaTotal').textContent = `$${srvGananciaTotal.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashSrvAuxTotal')) {
+    document.getElementById('dashSrvAuxTotal').textContent = `$${srvAuxTotal.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashSrvErikaAdmin')) {
+    document.getElementById('dashSrvErikaAdmin').textContent = `$${srvErikaAdmin.toLocaleString('es-CO')}`;
+  }
+  if (document.getElementById('dashTotalSrvTx')) {
+    document.getElementById('dashTotalSrvTx').textContent = state.serviciosDia.length;
+  }
+
+  // Desglose operativo general
   if (document.getElementById('dashServiciosVentas')) {
-    document.getElementById('dashServiciosVentas').textContent = `$${servVentas.toLocaleString('es-CO')}`;
+    document.getElementById('dashServiciosVentas').textContent = `$${srvValorVenta.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashProductosVentas')) {
-    document.getElementById('dashProductosVentas').textContent = `$${prodVentas.toLocaleString('es-CO')}`;
+    document.getElementById('dashProductosVentas').textContent = `$${prodValorVenta.toLocaleString('es-CO')}`;
   }
-  if (document.getElementById('dashAuxTotal')) {
-    document.getElementById('dashAuxTotal').textContent = `$${auxTotal.toLocaleString('es-CO')}`;
+  if (document.getElementById('dashMateriaPrimaTotal')) {
+    document.getElementById('dashMateriaPrimaTotal').textContent = `$${srvMateriaPrima.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashFletesTotal')) {
-    document.getElementById('dashFletesTotal').textContent = `$${flete.toLocaleString('es-CO')}`;
+    document.getElementById('dashFletesTotal').textContent = `$${prodFlete.toLocaleString('es-CO')}`;
   }
   if (document.getElementById('dashTotalTx')) {
     document.getElementById('dashTotalTx').textContent = state.serviciosDia.length + state.ventasProductos.length;
   }
 
-  // Lista ordenada de inversionistas
+  // Lista ordenada de inversionistas y auxiliares
   const listaInvsNombres = Object.keys(invMap).sort((a, b) => _etiquetaInv(a).localeCompare(_etiquetaInv(b)));
+  const listaAuxsNombres = Object.keys(auxMap).sort((a, b) => a.localeCompare(b, 'es'));
 
-  // Renderizar tarjetas dinámicas de Inversionistas y Erika
+  // Renderizar tarjetas dinámicas de PRODUCTOS (Inversionistas y Erika)
   const invContainer = document.getElementById('dashInversionistasCards');
   if (invContainer) {
     invContainer.innerHTML = '';
@@ -239,22 +281,22 @@ function updateDashboard() {
       invContainer.appendChild(card);
     });
 
-    const erikaCard = document.createElement('div');
-    erikaCard.className = "bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm";
-    erikaCard.innerHTML = `
+    const erikaProdCard = document.createElement('div');
+    erikaProdCard.className = "bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm";
+    erikaProdCard.innerHTML = `
       <div class="flex justify-between items-start">
         <div>
           <p class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">ERIKA</p>
-          <h3 class="text-2xl font-black mt-1 text-brand-600 dark:text-brand-400">$${erikaAdmin.toLocaleString('es-CO')}</h3>
+          <h3 class="text-2xl font-black mt-1 text-brand-600 dark:text-brand-400">$${prodErikaAdmin.toLocaleString('es-CO')}</h3>
         </div>
         <div class="p-2.5 bg-brand-50 dark:bg-brand-950/50 text-brand-600 rounded-xl"><i class="fa-solid fa-user-shield text-base"></i></div>
       </div>
-      <p class="text-[10px] text-gray-400 mt-2">Ganancia Administradora</p>
+      <p class="text-[10px] text-gray-400 mt-2">Ganancia Administradora (Productos)</p>
     `;
-    invContainer.appendChild(erikaCard);
+    invContainer.appendChild(erikaProdCard);
   }
 
-  // Renderizar tabla horizontal consolidada
+  // Renderizar tabla horizontal consolidada de PRODUCTOS
   const tblHeaders = document.getElementById('dashTablaHeaders');
   const tblRow = document.getElementById('dashTablaRow');
   if (tblHeaders && tblRow) {
@@ -272,26 +314,91 @@ function updateDashboard() {
     tblHeaders.innerHTML = thHtml;
 
     let tdHtml = `
-      <td class="p-3.5 text-gray-900 dark:text-white">$${valorVenta.toLocaleString('es-CO')}</td>
-      <td class="p-3.5 text-amber-600 dark:text-amber-400">$${valorInicial.toLocaleString('es-CO')}</td>
-      <td class="p-3.5 text-green-600 dark:text-green-400">$${ganancia.toLocaleString('es-CO')}</td>
-      <td class="p-3.5 text-rose-500">$${flete.toLocaleString('es-CO')}</td>
-      <td class="p-3.5 text-emerald-600 dark:text-emerald-400 text-sm">$${gananciaTotal.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-gray-900 dark:text-white">$${prodValorVenta.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-amber-600 dark:text-amber-400">$${prodValorInicial.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-green-600 dark:text-green-400">$${prodGanancia.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-rose-500">$${prodFlete.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-emerald-600 dark:text-emerald-400 text-sm">$${prodGananciaTotal.toLocaleString('es-CO')}</td>
     `;
     listaInvsNombres.forEach(nom => {
       const gan = invMap[nom] || 0;
       tdHtml += `<td class="p-3.5 text-purple-700 dark:text-purple-300">$${gan.toLocaleString('es-CO')}</td>`;
     });
-    tdHtml += `<td class="p-3.5 text-brand-600 dark:text-brand-400">$${erikaAdmin.toLocaleString('es-CO')}</td>`;
+    tdHtml += `<td class="p-3.5 text-brand-600 dark:text-brand-400">$${prodErikaAdmin.toLocaleString('es-CO')}</td>`;
     tblRow.innerHTML = tdHtml;
   }
 
-  // Gráfica de distribución financiera
+  // Renderizar tarjetas dinámicas de SERVICIOS (Auxiliares y Erika)
+  const srvCardsContainer = document.getElementById('dashServiciosRepartoCards');
+  if (srvCardsContainer) {
+    srvCardsContainer.innerHTML = '';
+    listaAuxsNombres.forEach(nom => {
+      const pago = auxMap[nom] || 0;
+      const card = document.createElement('div');
+      card.className = "bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm";
+      card.innerHTML = `
+        <div class="flex justify-between items-start">
+          <div>
+            <p class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">${escapeHtml(nom.toUpperCase())}</p>
+            <h3 class="text-2xl font-black mt-1 text-blue-600 dark:text-blue-400">$${pago.toLocaleString('es-CO')}</h3>
+          </div>
+          <div class="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 rounded-xl"><i class="fa-solid fa-user-check text-base"></i></div>
+        </div>
+        <p class="text-[10px] text-gray-400 mt-2">Auxiliar registrada</p>
+      `;
+      srvCardsContainer.appendChild(card);
+    });
+
+    const erikaSrvCard = document.createElement('div');
+    erikaSrvCard.className = "bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm";
+    erikaSrvCard.innerHTML = `
+      <div class="flex justify-between items-start">
+        <div>
+          <p class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">ERIKA</p>
+          <h3 class="text-2xl font-black mt-1 text-brand-600 dark:text-brand-400">$${srvErikaAdmin.toLocaleString('es-CO')}</h3>
+        </div>
+        <div class="p-2.5 bg-brand-50 dark:bg-brand-950/50 text-brand-600 rounded-xl"><i class="fa-solid fa-user-shield text-base"></i></div>
+      </div>
+      <p class="text-[10px] text-gray-400 mt-2">Ganancia Administradora (Servicios)</p>
+    `;
+    srvCardsContainer.appendChild(erikaSrvCard);
+  }
+
+  // Renderizar tabla horizontal consolidada de SERVICIOS
+  const srvTblHeaders = document.getElementById('dashSrvTablaHeaders');
+  const srvTblRow = document.getElementById('dashSrvTablaRow');
+  if (srvTblHeaders && srvTblRow) {
+    let thSrvHtml = `
+      <th class="p-3.5 whitespace-nowrap bg-gray-50 dark:bg-gray-800/80">VALOR VENTA</th>
+      <th class="p-3.5 whitespace-nowrap bg-gray-50 dark:bg-gray-800/80">MATERIA PRIMA</th>
+      <th class="p-3.5 whitespace-nowrap bg-gray-50 dark:bg-gray-800/80">GANANCIA TOTAL</th>
+    `;
+    listaAuxsNombres.forEach(nom => {
+      thSrvHtml += `<th class="p-3.5 whitespace-nowrap bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 font-black">${escapeHtml(nom.toUpperCase())}</th>`;
+    });
+    thSrvHtml += `<th class="p-3.5 whitespace-nowrap bg-pink-50 dark:bg-pink-950/40 text-brand-600 dark:text-brand-400 font-black">ERIKA</th>`;
+    srvTblHeaders.innerHTML = thSrvHtml;
+
+    let tdSrvHtml = `
+      <td class="p-3.5 text-gray-900 dark:text-white">$${srvValorVenta.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-amber-600 dark:text-amber-400">$${srvMateriaPrima.toLocaleString('es-CO')}</td>
+      <td class="p-3.5 text-emerald-600 dark:text-emerald-400 text-sm">$${srvGananciaTotal.toLocaleString('es-CO')}</td>
+    `;
+    listaAuxsNombres.forEach(nom => {
+      const pago = auxMap[nom] || 0;
+      tdSrvHtml += `<td class="p-3.5 text-blue-600 dark:text-blue-400">$${pago.toLocaleString('es-CO')}</td>`;
+    });
+    tdSrvHtml += `<td class="p-3.5 text-brand-600 dark:text-brand-400">$${srvErikaAdmin.toLocaleString('es-CO')}</td>`;
+    srvTblRow.innerHTML = tdSrvHtml;
+  }
+
+  // Gráfica de distribución financiera (Productos + Servicios)
+  const erikaTotalDia = prodErikaAdmin + srvErikaAdmin;
   if (financialChartInstance) {
     const labels = ['Erika (Admin)'];
-    const data = [erikaAdmin];
+    const data = [erikaTotalDia];
     const colors = ['#ec4899'];
-    const palette = ['#a855f7', '#8b5cf6', '#6366f1', '#3b82f6', '#14b8a6', '#f59e0b'];
+    const palette = ['#a855f7', '#8b5cf6', '#6366f1', '#14b8a6', '#f59e0b'];
     let cIdx = 0;
     listaInvsNombres.forEach(nom => {
       const gan = invMap[nom] || 0;
@@ -302,11 +409,14 @@ function updateDashboard() {
         cIdx++;
       }
     });
-    if (auxTotal > 0) {
-      labels.push('Auxiliares');
-      data.push(auxTotal);
-      colors.push('#3b82f6');
-    }
+    listaAuxsNombres.forEach(nom => {
+      const pago = auxMap[nom] || 0;
+      if (pago > 0) {
+        labels.push(nom);
+        data.push(pago);
+        colors.push('#3b82f6');
+      }
+    });
     financialChartInstance.data.labels = labels;
     financialChartInstance.data.datasets[0].data = data;
     financialChartInstance.data.datasets[0].backgroundColor = colors;

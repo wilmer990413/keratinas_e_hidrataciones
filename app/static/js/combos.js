@@ -13,10 +13,12 @@ function calcularTotalComboLive() {
 
   document.querySelectorAll('.combo-item-row').forEach(row => {
     const cant = Math.max(parseInt(row.querySelector('.combo-prod-cant')?.value, 10) || 0, 0);
-    totalBase += (parseFloat(row.querySelector('.combo-prod-base')?.value) || 0) * cant;
-    totalAdmin += (parseFloat(row.querySelector('.combo-prod-admin')?.value) || 0) * cant;
-    totalInv += (parseFloat(row.querySelector('.combo-prod-inv')?.value) || 0) * cant;
-    totalFlete += (parseFloat(row.querySelector('.combo-prod-flete')?.value) || 0) * cant;
+    const factor = Math.max(parseInt(row.dataset.factor, 10) || 1, 1);
+    const unidades = cant * factor;
+    totalBase += (parseFloat(row.querySelector('.combo-prod-base')?.value) || 0) * unidades;
+    totalAdmin += (parseFloat(row.querySelector('.combo-prod-admin')?.value) || 0) * unidades;
+    totalInv += (parseFloat(row.querySelector('.combo-prod-inv')?.value) || 0) * unidades;
+    totalFlete += (parseFloat(row.querySelector('.combo-prod-flete')?.value) || 0) * unidades;
   });
 
   const total = totalBase + totalAdmin + totalInv + totalFlete;
@@ -174,8 +176,10 @@ function actualizarUnidadesComboFila(fila) {
   const prodId = fila.querySelector('.combo-prod-select')?.value || '';
   const prod = (state.catalogoProductos || []).find(p => String(p.id) === String(prodId));
   const pres = obtenerPresentacionCombo(prod, fila.querySelector('.combo-prod-presentacion')?.value || '');
+  const factor = Math.max(Number(pres?.factor || 1), 1);
+  fila.dataset.factor = factor;
   const cantidad = Math.max(parseInt(fila.querySelector('.combo-prod-cant')?.value, 10) || 1, 1);
-  const unidades = cantidad * Number(pres?.factor || 1);
+  const unidades = cantidad * factor;
   const el = fila.querySelector('.combo-prod-unidades');
   if (el) el.textContent = `${unidades} ud`;
 }

@@ -58,10 +58,10 @@ def _combo_json(conn, combo_id):
     inv = float(it["inv_gain"] or 0)
     flete = float(it["flete"] or 0)
 
-    total_costo_base += costo * cant
-    total_admin_gain += admin * cant
-    total_inv_gain += inv * cant
-    total_flete += flete * cant
+    total_costo_base += costo * unidades_por_combo_item
+    total_admin_gain += admin * unidades_por_combo_item
+    total_inv_gain += inv * unidades_por_combo_item
+    total_flete += flete * unidades_por_combo_item
 
     items.append({
         "id": it["id"],
@@ -155,7 +155,7 @@ def api_guardar_combo():
       pres_id = str(it.presentacionId or "").strip()
       if not pres_id:
         pres = conn.execute("""
-          SELECT pp.presentacion_id, pp.base_price, pp.admin_gain, pp.inv_gain, pp.flete
+          SELECT pp.presentacion_id, pr.factor, pp.base_price, pp.admin_gain, pp.inv_gain, pp.flete
           FROM producto_presentaciones pp
           JOIN presentaciones pr ON pr.id = pp.presentacion_id
           WHERE pp.producto_id=? AND pp.activa=1 AND pr.activa=1
@@ -166,7 +166,7 @@ def api_guardar_combo():
         pres_id = pres["presentacion_id"]
       else:
         pres = conn.execute("""
-          SELECT pp.presentacion_id, pp.base_price, pp.admin_gain, pp.inv_gain, pp.flete
+          SELECT pp.presentacion_id, pr.factor, pp.base_price, pp.admin_gain, pp.inv_gain, pp.flete
           FROM producto_presentaciones pp
           JOIN presentaciones pr ON pr.id = pp.presentacion_id
           WHERE pp.producto_id=? AND pp.presentacion_id=? AND pp.activa=1 AND pr.activa=1
@@ -174,6 +174,8 @@ def api_guardar_combo():
         if not pres:
           return jsonify({"error": f"La presentación seleccionada no está disponible para el producto {pid}."}), 400
 
+      factor = max(int(pres["factor"] or 1), 1)
+      unidades_item = cant * factor
       base = float(it.costoBase if it.costoBase is not None else pres["base_price"] or 0)
       admin = float(it.adminGain if it.adminGain is not None else pres["admin_gain"] or 0)
       inv = float(it.invGain if it.invGain is not None else pres["inv_gain"] or 0)
@@ -182,10 +184,10 @@ def api_guardar_combo():
         return jsonify({"error": "Los valores de precio deben ser números válidos."}), 400
 
       items_a_insertar.append((pid, pres_id, cant, base, admin, inv, flete))
-      total_costo += base * cant
-      total_admin += admin * cant
-      total_inv += inv * cant
-      total_flete += flete * cant
+      total_costo += base * unidades_item
+      total_admin += admin * unidades_item
+      total_inv += inv * unidades_item
+      total_flete += flete * unidades_item
 
     if existente:
       conn.execute(

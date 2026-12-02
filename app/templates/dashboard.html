@@ -9,104 +9,219 @@
     </button>
   </div>
 
-  <!-- Tarjetas KPI Principales de Totales Solicitados -->
-  <div>
-    <h3 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Métricas Generales</h3>
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-      <!-- VALOR VENTA -->
-      <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">VALOR VENTA</p>
-            <h3 id="dashValorVenta" class="text-2xl font-black mt-1 text-gray-900 dark:text-white">$0</h3>
-          </div>
-          <div class="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 rounded-xl"><i class="fa-solid fa-cash-register text-base"></i></div>
-        </div>
-        <p class="text-[10px] text-gray-400 mt-2">Total facturado en jornada</p>
-      </div>
+  <!-- SECCIÓN 1: PRODUCTOS -->
+  <div class="space-y-4">
+    <div class="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2">
+      <span class="p-1.5 rounded-lg bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300"><i class="fa-solid fa-box-open text-xs"></i></span>
+      <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Cuentas de Productos</h3>
+    </div>
 
-      <!-- VALOR INICIAL -->
-      <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">VALOR INICIAL</p>
-            <h3 id="dashValorInicial" class="text-2xl font-black mt-1 text-amber-600 dark:text-amber-400">$0</h3>
+    <!-- Tarjetas KPI Principales de Productos -->
+    <div>
+      <h4 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Métricas de Productos</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- VALOR VENTA -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">VALOR VENTA</p>
+              <h3 id="dashValorVenta" class="text-2xl font-black mt-1 text-gray-900 dark:text-white">$0</h3>
+            </div>
+            <div class="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 rounded-xl"><i class="fa-solid fa-cash-register text-base"></i></div>
           </div>
-          <div class="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 rounded-xl"><i class="fa-solid fa-boxes-stacked text-base"></i></div>
+          <p class="text-[10px] text-gray-400 mt-2">Total facturado en productos</p>
         </div>
-        <p class="text-[10px] text-gray-400 mt-2">Costo base insumos/productos</p>
-      </div>
 
-      <!-- GANANCIA -->
-      <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold text-green-600 dark:text-green-400 uppercase tracking-wider">GANANCIA</p>
-            <h3 id="dashGananciaBruta" class="text-2xl font-black mt-1 text-green-600 dark:text-green-400">$0</h3>
+        <!-- VALOR INICIAL -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">VALOR INICIAL</p>
+              <h3 id="dashValorInicial" class="text-2xl font-black mt-1 text-amber-600 dark:text-amber-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 rounded-xl"><i class="fa-solid fa-boxes-stacked text-base"></i></div>
           </div>
-          <div class="p-2.5 bg-green-50 dark:bg-green-950/50 text-green-600 rounded-xl"><i class="fa-solid fa-arrow-trend-up text-base"></i></div>
+          <p class="text-[10px] text-gray-400 mt-2">Costo base productos</p>
         </div>
-        <p class="text-[10px] text-gray-400 mt-2">Venta − Valor Inicial</p>
-      </div>
 
-      <!-- FLETE -->
-      <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold text-rose-500 uppercase tracking-wider">FLETE</p>
-            <h3 id="dashFleteTotal" class="text-2xl font-black mt-1 text-rose-500">$0</h3>
+        <!-- GANANCIA -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-green-600 dark:text-green-400 uppercase tracking-wider">GANANCIA</p>
+              <h3 id="dashGananciaBruta" class="text-2xl font-black mt-1 text-green-600 dark:text-green-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-green-50 dark:bg-green-950/50 text-green-600 rounded-xl"><i class="fa-solid fa-arrow-trend-up text-base"></i></div>
           </div>
-          <div class="p-2.5 bg-rose-50 dark:bg-rose-950/50 text-rose-500 rounded-xl"><i class="fa-solid fa-truck text-base"></i></div>
+          <p class="text-[10px] text-gray-400 mt-2">Venta − Valor Inicial</p>
         </div>
-        <p class="text-[10px] text-gray-400 mt-2">Total fletes cobrados</p>
-      </div>
 
-      <!-- GANANCIA TOTAL -->
-      <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
-        <div class="flex justify-between items-start">
-          <div>
-            <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">GANANCIA TOTAL</p>
-            <h3 id="dashGananciaTotal" class="text-2xl font-black mt-1 text-emerald-600 dark:text-emerald-400">$0</h3>
+        <!-- FLETE -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-rose-500 uppercase tracking-wider">FLETE</p>
+              <h3 id="dashFleteTotal" class="text-2xl font-black mt-1 text-rose-500">$0</h3>
+            </div>
+            <div class="p-2.5 bg-rose-50 dark:bg-rose-950/50 text-rose-500 rounded-xl"><i class="fa-solid fa-truck text-base"></i></div>
           </div>
-          <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 rounded-xl"><i class="fa-solid fa-chart-line text-base"></i></div>
+          <p class="text-[10px] text-gray-400 mt-2">Total fletes cobrados</p>
         </div>
-        <p class="text-[10px] text-gray-400 mt-2">Ganancia − Flete</p>
+
+        <!-- GANANCIA TOTAL -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">GANANCIA TOTAL</p>
+              <h3 id="dashGananciaTotal" class="text-2xl font-black mt-1 text-emerald-600 dark:text-emerald-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 rounded-xl"><i class="fa-solid fa-chart-line text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Ganancia − Flete</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reparto de Ganancias: Inversionistas (Dinámicos) y Erika -->
+    <div>
+      <h4 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Reparto de Ganancias — Productos (Inversionistas y Administradora)</h4>
+      <div id="dashInversionistasCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Se inyectan dinámicamente las tarjetas de inversionistas y Erika -->
+      </div>
+    </div>
+
+    <!-- Tabla Consolidada Horizontal Productos (Estilo Excel) -->
+    <div class="bg-white dark:bg-cardbg rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+        <h4 class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-table text-purple-600"></i> Tabla Consolidada de Productos
+        </h4>
+        <span class="text-[11px] text-gray-400"><span id="dashTotalProdTx">0</span> ventas de productos</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-center text-xs">
+          <thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
+            <tr id="dashTablaHeaders">
+              <th class="p-3.5 whitespace-nowrap">VALOR VENTA</th>
+              <th class="p-3.5 whitespace-nowrap">VALOR INICIAL</th>
+              <th class="p-3.5 whitespace-nowrap">GANANCIA</th>
+              <th class="p-3.5 whitespace-nowrap">FLETE</th>
+              <th class="p-3.5 whitespace-nowrap">GANANCIA TOTAL</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-900 dark:text-white font-bold">
+            <tr id="dashTablaRow" class="divide-x divide-gray-100 dark:divide-gray-800">
+            </tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </div>
 
-  <!-- Reparto de Ganancias: Inversionistas (Dinámicos) y Erika -->
-  <div>
-    <h3 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Reparto de Ganancias (Inversionistas y Administradora)</h3>
-    <div id="dashInversionistasCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-      <!-- Se inyectan dinámicamente las tarjetas de inversionistas y Erika -->
+  <!-- SECCIÓN 2: SERVICIOS -->
+  <div class="space-y-4 pt-2">
+    <div class="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 pb-2">
+      <span class="p-1.5 rounded-lg bg-brand-100 dark:bg-brand-950/60 text-brand-600 dark:text-brand-400"><i class="fa-solid fa-scissors text-xs"></i></span>
+      <h3 class="text-sm font-bold text-gray-800 dark:text-white uppercase tracking-wider">Cuentas de Servicios</h3>
     </div>
-  </div>
 
-  <!-- Tabla Consolidada Horizontal (Estilo Excel) -->
-  <div class="bg-white dark:bg-cardbg rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
-    <div class="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
-      <h3 class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
-        <i class="fa-solid fa-table text-brand-600"></i> Tabla Consolidada de Cuentas
-      </h3>
-      <span class="text-[11px] text-gray-400"><span id="dashTotalTx">0</span> operaciones registradas</span>
+    <!-- Tarjetas KPI Principales de Servicios -->
+    <div>
+      <h4 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Métricas de Servicios</h4>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        <!-- VALOR VENTA SERVICIOS -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-gray-500 dark:text-gray-400 uppercase tracking-wider">VALOR VENTA</p>
+              <h3 id="dashSrvValorVenta" class="text-2xl font-black mt-1 text-gray-900 dark:text-white">$0</h3>
+            </div>
+            <div class="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 rounded-xl"><i class="fa-solid fa-spa text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Total facturado en servicios</p>
+        </div>
+
+        <!-- MATERIA PRIMA -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-amber-600 dark:text-amber-400 uppercase tracking-wider">MATERIA PRIMA</p>
+              <h3 id="dashSrvMateriaPrima" class="text-2xl font-black mt-1 text-amber-600 dark:text-amber-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-amber-50 dark:bg-amber-950/50 text-amber-600 rounded-xl"><i class="fa-solid fa-flask text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Insumos usados en servicios</p>
+        </div>
+
+        <!-- GANANCIA TOTAL SERVICIOS -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">GANANCIA TOTAL</p>
+              <h3 id="dashSrvGananciaTotal" class="text-2xl font-black mt-1 text-emerald-600 dark:text-emerald-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 rounded-xl"><i class="fa-solid fa-chart-line text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Venta − Materia Prima</p>
+        </div>
+
+        <!-- PAGO AUXILIARES -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-blue-600 dark:text-blue-400 uppercase tracking-wider">PAGO AUXILIARES</p>
+              <h3 id="dashSrvAuxTotal" class="text-2xl font-black mt-1 text-blue-600 dark:text-blue-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-blue-50 dark:bg-blue-950/50 text-blue-600 rounded-xl"><i class="fa-solid fa-users text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Comisiones auxiliares</p>
+        </div>
+
+        <!-- ERIKA ADMIN SERVICIOS -->
+        <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+          <div class="flex justify-between items-start">
+            <div>
+              <p class="text-[11px] font-bold text-brand-600 dark:text-brand-400 uppercase tracking-wider">ERIKA (ADMIN)</p>
+              <h3 id="dashSrvErikaAdmin" class="text-2xl font-black mt-1 text-brand-600 dark:text-brand-400">$0</h3>
+            </div>
+            <div class="p-2.5 bg-brand-50 dark:bg-brand-950/50 text-brand-600 rounded-xl"><i class="fa-solid fa-user-shield text-base"></i></div>
+          </div>
+          <p class="text-[10px] text-gray-400 mt-2">Ganancia neta en servicios</p>
+        </div>
+      </div>
     </div>
-    <div class="overflow-x-auto">
-      <table class="w-full text-center text-xs">
-        <thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
-          <tr id="dashTablaHeaders">
-            <th class="p-3.5 whitespace-nowrap">VALOR VENTA</th>
-            <th class="p-3.5 whitespace-nowrap">VALOR INICIAL</th>
-            <th class="p-3.5 whitespace-nowrap">GANANCIA</th>
-            <th class="p-3.5 whitespace-nowrap">FLETE</th>
-            <th class="p-3.5 whitespace-nowrap">GANANCIA TOTAL</th>
-          </tr>
-        </thead>
-        <tbody class="text-gray-900 dark:text-white font-bold">
-          <tr id="dashTablaRow" class="divide-x divide-gray-100 dark:divide-gray-800">
-          </tr>
-        </tbody>
-      </table>
+
+    <!-- Reparto de Ganancias: Auxiliares (Dinámicos) y Erika -->
+    <div>
+      <h4 class="text-xs font-bold text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-3">Reparto de Ganancias — Servicios (Auxiliares Registradas y Administradora)</h4>
+      <div id="dashServiciosRepartoCards" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <!-- Se inyectan dinámicamente las tarjetas de auxiliares y Erika -->
+      </div>
+    </div>
+
+    <!-- Tabla Consolidada Horizontal Servicios -->
+    <div class="bg-white dark:bg-cardbg rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+      <div class="p-4 border-b border-gray-100 dark:border-gray-800 flex items-center justify-between">
+        <h4 class="text-xs font-bold text-gray-700 dark:text-gray-300 uppercase tracking-wider flex items-center gap-2">
+          <i class="fa-solid fa-table text-brand-600"></i> Tabla Consolidada de Servicios
+        </h4>
+        <span class="text-[11px] text-gray-400"><span id="dashTotalSrvTx">0</span> servicios registrados</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-center text-xs">
+          <thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 dark:text-gray-400 font-bold uppercase tracking-wider border-b border-gray-100 dark:border-gray-800">
+            <tr id="dashSrvTablaHeaders">
+              <th class="p-3.5 whitespace-nowrap">VALOR VENTA</th>
+              <th class="p-3.5 whitespace-nowrap">MATERIA PRIMA</th>
+              <th class="p-3.5 whitespace-nowrap">GANANCIA TOTAL</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-900 dark:text-white font-bold">
+            <tr id="dashSrvTablaRow" class="divide-x divide-gray-100 dark:divide-gray-800">
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </div>
 

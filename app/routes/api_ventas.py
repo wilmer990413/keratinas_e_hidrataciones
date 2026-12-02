@@ -650,8 +650,8 @@ def _descontar_stock_combos(conn, combos_data):
     for comp in componentes:
       factor = max(int(comp["presentacion_factor"] or 1), 1)
       unidades_a_descontar = int(comp["cantidad"]) * factor * cantidad_combos
-      admin_item = float(comp["admin_gain"] or 0) * cantidad_combos if float(comp["admin_gain"] or 0) > 0 else round(float(combo["admin_gain"] or 0) * cantidad_combos * (int(comp["cantidad"]) * factor) / max(unidades_por_combo, 1), 2)
-      flete_item = float(comp["flete"] or 0) * cantidad_combos if float(comp["flete"] or 0) > 0 else round(float(combo["flete"] or 0) * cantidad_combos * (int(comp["cantidad"]) * factor) / max(unidades_por_combo, 1), 2)
+      admin_item = float(comp["admin_gain"] or 0) * unidades_a_descontar if float(comp["admin_gain"] or 0) > 0 else round(float(combo["admin_gain"] or 0) * cantidad_combos * (int(comp["cantidad"]) * factor) / max(unidades_por_combo, 1), 2)
+      flete_item = float(comp["flete"] or 0) * unidades_a_descontar if float(comp["flete"] or 0) > 0 else round(float(combo["flete"] or 0) * cantidad_combos * (int(comp["cantidad"]) * factor) / max(unidades_por_combo, 1), 2)
       items_deducir.append({
           "productoId": comp["producto_id"],
           "productoNombre": comp["nombre"],
@@ -663,8 +663,8 @@ def _descontar_stock_combos(conn, combos_data):
           "cantidadCombos": cantidad_combos,
           "inversionistaId": comp["inversionista_id"],
           "inversionistaNombre": comp["inversionista_nombre"],
-          "costoInversion": round(float(comp["costo_base"] or 0) * cantidad_combos, 2),
-          "gananciaInversionista": round(float(comp["inv_gain"] or 0) * cantidad_combos, 2),
+          "costoInversion": round(float(comp["costo_base"] or 0) * unidades_a_descontar, 2),
+          "gananciaInversionista": round(float(comp["inv_gain"] or 0) * unidades_a_descontar, 2),
           "adminGain": round(admin_item, 2),
           "flete": round(flete_item, 2),
       })
