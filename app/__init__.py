@@ -26,6 +26,7 @@ def create_app():
     from app.routes.api_nomina import api_nomina_bp
     from app.routes.api_combos import api_combos_bp
     from app.routes.api_inversionistas import api_inversionistas_bp
+    from app.routes.api_pagos_inversionistas import api_pagos_inv_bp
     from app.routes.api_citas import api_citas_bp
 
     app.register_blueprint(main_bp)
@@ -35,6 +36,7 @@ def create_app():
     app.register_blueprint(api_nomina_bp)
     app.register_blueprint(api_combos_bp)
     app.register_blueprint(api_inversionistas_bp)
+    app.register_blueprint(api_pagos_inv_bp)
     app.register_blueprint(api_citas_bp)
 
     return app

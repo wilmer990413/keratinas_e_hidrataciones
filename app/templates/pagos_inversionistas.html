@@ -1,0 +1,108 @@
+<section id="tab-pagos-inversionistas" class="tab-content hidden space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Pagos a Inversionistas</h2>
+      <p class="text-xs text-gray-500 dark:text-gray-400">Consulta las ganancias y capital generado por inversionista en un periodo y genera su desprendible para firma</p>
+    </div>
+    <button onclick="exportarPagosInversionistas()" class="inline-flex items-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl text-xs font-semibold shadow-md transition">
+      <i class="fa-solid fa-file-excel"></i> Exportar Excel
+    </button>
+  </div>
+
+  <div class="bg-white dark:bg-cardbg p-4 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm space-y-4">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
+      <div>
+        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Fecha Inicio</label>
+        <input type="date" id="pagosInvInicio" class="w-full px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl dark:text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Fecha Fin</label>
+        <input type="date" id="pagosInvFin" class="w-full px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl dark:text-white">
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-gray-700 dark:text-gray-300 mb-1">Inversionista</label>
+        <select id="pagosInvSelect" onchange="cargarPagosInversionistas()" class="w-full px-3 py-2 text-sm bg-gray-50 dark:bg-gray-800 border border-gray-200 dark:border-gray-700 rounded-xl dark:text-white">
+          <option value="">Todos los inversionistas</option>
+        </select>
+      </div>
+      <div class="flex gap-2">
+        <button onclick="cargarPagosInversionistas()" class="flex-1 py-2 px-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold text-xs rounded-xl shadow transition">Consultar</button>
+        <button onclick="generarDesprendibleInversionista()" class="inline-flex items-center justify-center gap-2 py-2 px-3 bg-gray-900 hover:bg-black dark:bg-gray-700 dark:hover:bg-gray-600 text-white font-semibold text-xs rounded-xl shadow transition">
+          <i class="fa-solid fa-receipt"></i> Desprendible
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white dark:bg-cardbg p-5 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+      <p class="text-xs font-semibold text-gray-500 uppercase">Ganancia Generada</p>
+      <h3 id="pagosInvGananciaTotal" class="text-2xl font-bold mt-1 text-purple-600 dark:text-purple-400">$0</h3>
+      <p id="pagosInvUnidadesInfo" class="text-[11px] text-gray-400 mt-2">0 unidades vendidas</p>
+    </div>
+    <div class="bg-white dark:bg-cardbg p-5 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+      <p class="text-xs font-semibold text-gray-500 uppercase">Capital / Costo Base</p>
+      <h3 id="pagosInvCostoTotal" class="text-2xl font-bold mt-1 text-amber-600 dark:text-amber-400">$0</h3>
+      <p class="text-[11px] text-gray-400 mt-2">Retorno de inversión base</p>
+    </div>
+    <div class="bg-white dark:bg-cardbg p-5 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+      <p class="text-xs font-semibold text-gray-500 uppercase">Fletes</p>
+      <h3 id="pagosInvFleteTotal" class="text-2xl font-bold mt-1 text-rose-500">$0</h3>
+      <p class="text-[11px] text-gray-400 mt-2">Fletes del periodo</p>
+    </div>
+    <div class="bg-white dark:bg-cardbg p-5 rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm">
+      <p class="text-xs font-semibold text-gray-500 uppercase">Total a Pagar</p>
+      <h3 id="pagosInvLiquidacionTotal" class="text-2xl font-bold mt-1 text-emerald-600 dark:text-emerald-400">$0</h3>
+      <p class="text-[11px] text-gray-400 mt-2">Ganancia neta a liquidar</p>
+    </div>
+  </div>
+
+  <div class="bg-white dark:bg-cardbg rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+    <div class="p-4 border-b border-gray-100 dark:border-gray-800">
+      <h3 class="font-bold text-sm text-gray-900 dark:text-white">Resumen por Inversionista</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 uppercase">
+          <tr>
+            <th class="p-4">Inversionista</th>
+            <th class="p-4">Ventas</th>
+            <th class="p-4">Unidades</th>
+            <th class="p-4">Costo Base</th>
+            <th class="p-4">Flete</th>
+            <th class="p-4">Ganancia</th>
+            <th class="p-4">Total a Pagar</th>
+            <th class="p-4 text-center">Desprendible</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPagosInvResumen" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
+      </table>
+    </div>
+    <div id="emptyPagosInvResumen" class="p-8 text-center text-xs text-gray-400 hidden">No hay ganancias de inversionistas registradas en este periodo.</div>
+  </div>
+
+  <div class="bg-white dark:bg-cardbg rounded-2xl border border-gray-100 dark:border-gray-800 shadow-sm overflow-hidden">
+    <div class="p-4 border-b border-gray-100 dark:border-gray-800">
+      <h3 class="font-bold text-sm text-gray-900 dark:text-white">Detalle de Productos Vendidos</h3>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-gray-50 dark:bg-gray-800/80 text-gray-500 uppercase">
+          <tr>
+            <th class="p-4">Fecha</th>
+            <th class="p-4">Cliente</th>
+            <th class="p-4">Producto</th>
+            <th class="p-4">Presentación</th>
+            <th class="p-4">Ud</th>
+            <th class="p-4">Inversionista</th>
+            <th class="p-4">Costo Base</th>
+            <th class="p-4">Flete</th>
+            <th class="p-4">Ganancia</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPagosInvDetalle" class="divide-y divide-gray-100 dark:divide-gray-800"></tbody>
+      </table>
+    </div>
+    <div id="emptyPagosInvDetalle" class="p-8 text-center text-xs text-gray-400 hidden">No hay detalle de productos para este periodo.</div>
+  </div>
+</section>

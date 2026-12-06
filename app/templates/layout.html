@@ -83,6 +83,9 @@
     <button onclick="switchTab('inversionistas'); cargarInversionistas(); toggleMobileMenu();" id="nav-inversionistas" class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
       <i class="fa-solid fa-hand-holding-dollar w-5 text-left"></i><span class="text-right">Inversionistas</span>
     </button>
+    <button onclick="switchTab('pagos-inversionistas'); cargarPagosInversionistas(); toggleMobileMenu();" id="nav-pagos-inversionistas" class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
+      <i class="fa-solid fa-file-invoice-dollar w-5 text-left"></i><span class="text-right">Pagos Inversionistas</span>
+    </button>
     <button onclick="switchTab('agenda'); cargarAgenda(); toggleMobileMenu();" id="nav-agenda" class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800">
       <i class="fa-solid fa-calendar-days w-5 text-left"></i><span class="text-right">Agenda de Citas</span>
     </button>
@@ -127,6 +130,10 @@
           class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
           <i class="fa-solid fa-hand-holding-dollar w-5 text-left"></i><span class="text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300">Inversionistas</span>
         </button>
+        <button onclick="switchTab('pagos-inversionistas'); cargarPagosInversionistas();" id="nav-pagos-inversionistas"
+          class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+          <i class="fa-solid fa-file-invoice-dollar w-5 text-left"></i><span class="text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300">Pagos Inversionistas</span>
+        </button>
         <button onclick="switchTab('agenda'); cargarAgenda();" id="nav-agenda"
           class="nav-btn w-full h-11 flex items-center justify-between px-4 rounded-xl font-medium text-sm text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 transition">
           <i class="fa-solid fa-calendar-days w-5 text-left"></i><span class="text-right opacity-0 group-hover:opacity-100 transition-opacity duration-300">Agenda de Citas</span>
@@ -168,6 +175,7 @@
   <script src="{{ url_for('static', filename='js/auxiliares.js') }}"></script>
   <script src="{{ url_for('static', filename='js/nomina.js') }}"></script>
   <script src="{{ url_for('static', filename='js/inversionistas.js') }}"></script>
+  <script src="{{ url_for('static', filename='js/pagos_inversionistas.js') }}"></script>
   <script src="{{ url_for('static', filename='js/combos.js') }}"></script>
   <script src="{{ url_for('static', filename='js/agenda.js') }}"></script>
   <script>
